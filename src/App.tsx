@@ -201,16 +201,16 @@ function CountdownTimer() {
   );
 }
 
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwPF232Meqv4P56WQku65d5dlJgzU5wz799BJkanXfcSqkjbgd7N54Xrs19Ux619qS9/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz-pCuZ5tZGN793CU0VXY8wqWzHeLLBPNBbghOJXizH0nPlqZiI9i4FBbApfwbOu3Of/exec";
 
-export default function WeddingInvitation() {
+export default function WeddingInvitation({ guestName = "" }: { guestName?: string }) {
   const [isOpened, setIsOpened] = useState(false);
   const [isLowPerformanceMode, setIsLowPerformanceMode] = useState(false);
   const audioRef = React.useRef<HTMLAudioElement | null>(null);
 
   // Form State
-  const [rsvpData, setRsvpData] = useState({ name: "", guests: "1", dietary: "" });
-  const [wishData, setWishData] = useState({ name: "", message: "" });
+  const [rsvpData, setRsvpData] = useState({ name: guestName, guests: "1", dietary: "" });
+  const [wishData, setWishData] = useState({ name: guestName, message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<null | "rsvp_success" | "wish_success" | "error">(null);
 
@@ -252,8 +252,8 @@ export default function WeddingInvitation() {
       setSubmitStatus(`${formName}_success` as any);
 
       // Reset forms
-      if (formName === "rsvp") setRsvpData({ name: "", guests: "1", dietary: "" });
-      else setWishData({ name: "", message: "" });
+      if (formName === "rsvp") setRsvpData({ name: guestName, guests: "1", dietary: "" });
+      else setWishData({ name: guestName, message: "" });
 
     } catch (error) {
       console.error("Submission error:", error);
@@ -544,10 +544,20 @@ export default function WeddingInvitation() {
 
                     {/* Invitation line */}
                     <p className="font-serif italic text-lg md:text-2xl text-stone-600 leading-relaxed tracking-wide">
-                      You are cordially invited to
+                      {guestName ? (
+                        <>
+                          We cordially invite
+                          <span className="block not-italic font-playball text-[2.2rem] md:text-5xl text-theme-700 my-2 md:my-3 leading-tight break-words">
+                            {guestName}
+                          </span>
+                          to celebrate our special day with us
+                        </>
+                      ) : (
+                        "You are cordially invited to"
+                      )}
                       <br />
                       <span className="not-italic font-cinzel text-[11px] md:text-sm uppercase tracking-[0.5em] text-theme-600 font-semibold inline-block mt-2 md:mt-3 pl-[0.5em]">
-                        celebrate the union of
+                        {guestName ? "as we celebrate the union of" : "celebrate the union of"}
                       </span>
                     </p>
                   </div>
@@ -841,7 +851,7 @@ export default function WeddingInvitation() {
                     <div className="h-px w-16 md:w-24 bg-gradient-to-l from-transparent to-theme-300" />
                   </div>
                   <p className="text-stone-300 text-sm md:text-base max-w-md mx-auto leading-relaxed mb-16 tracking-wide font-light">
-                    We would be absolutely thrilled to celebrate with you. Kindly respond by the end of March.
+                    We would be absolutely thrilled to celebrate with you. Kindly respond by the end of February.
                   </p>
 
                   {/* Premium RSVP Form */}
